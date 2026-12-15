@@ -27,9 +27,9 @@
         "xy-fade-in(selector)",
         "xy-slide-up(selector)",
         "xy-hover-lift(selector)",
-        "xy-stagger(selector, n:8)", 
-        "xy-fade-in-keyframes()", 
-        "xy-side-ul-keyframes()" 
+        "xy-stagger(selector, n:8)",
+        "xy-fade-in-keyframes()",
+        "xy-slide-up-keyframes()"
       ]
     },
     "modules": [
