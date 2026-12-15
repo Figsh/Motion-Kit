@@ -1,0 +1,46 @@
+
+{
+  "name": "motion-kit",
+  "version": "0.1.0",
+  "description": "Lightweight reusable animation helpers for FSCSS",
+  "extension": "fscss",
+  "fscss_version": ">=1.2.4",
+  "engines": {
+    "fscss": ">=1.2.4"
+  },
+  "blocked_methods": [],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ebele-4a-reason/motion-kit"
+  },
+  "bugs": {
+    "url": "https://github.com/ebele-4a-reason/motion-kit/issues"
+  },
+  "file": {
+    "usage": {
+      "directive": "",
+      "helpers": [
+        "motion-root()",
+        "fade-in(selector)",
+        "slide-up(selector)",
+        "hover-lift(selector)",
+        "stagger(selector)"
+      ]
+    },
+    "modules": [
+      "./motion-kit.fscss"
+    ],
+    "remote": "./motion-kit.fscss"
+  },
+  "author": {
+    "name": "Ebele"
+  },
+  "keywords": [
+    "fscss",
+    "motion",
+    "animation",
+    "css",
+    "motion-kit"
+  ],
+  "license": "MIT"
+}
