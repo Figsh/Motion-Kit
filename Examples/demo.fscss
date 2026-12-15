@@ -1,0 +1,10 @@
+/* Import everything from Motion Kit */
+@import((*) from motion-kit);
+
+/* Apply the helpers */
+@xy-motion-root();
+
+@xy-fade-in(.box);
+@xy-slide-up(.card);
+@xy-hover-lift(.card);
+@xy-stagger(.card, 4);
