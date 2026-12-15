@@ -16,15 +16,19 @@
   "bugs": {
     "url": "https://github.com/ebele-4a-reason/motion-kit/issues"
   },
+  "author": {
+    "name": "Ebele"
+  },
+  "license": "MIT",
   "file": {
     "usage": {
-      "directive": "",
+      "directive": "xy-",
       "helpers": [
-        "motion-root()",
-        "fade-in(selector)",
-        "slide-up(selector)",
-        "hover-lift(selector)",
-        "stagger(selector)"
+        "xy-motion-root()",
+        "xy-fade-in(selector)",
+        "xy-slide-up(selector)",
+        "xy-hover-lift(selector)",
+        "xy-stagger(selector)"
       ]
     },
     "modules": [
@@ -32,15 +36,11 @@
     ],
     "remote": "./motion-kit.fscss"
   },
-  "author": {
-    "name": "Ebele"
-  },
   "keywords": [
     "fscss",
     "motion",
     "animation",
     "css",
     "motion-kit"
-  ],
-  "license": "MIT"
+  ]
 }
