@@ -127,15 +127,13 @@
 
 /* Reusable Helper */
 
-@define xy-stagger(selector) {
+@define xy-stagger(selector, n:8) {
 `
-    @use(selector):nth-child(1) { animation-delay: calc(var(--motion-stagger-delay) * 0); }
-    @use(selector):nth-child(2) { animation-delay: calc(var(--motion-stagger-delay) * 1); }
-    @use(selector):nth-child(3) { animation-delay: calc(var(--motion-stagger-delay) * 2); }
-    @use(selector):nth-child(4) { animation-delay: calc(var(--motion-stagger-delay) * 3); }
-    @use(selector):nth-child(5) { animation-delay: calc(var(--motion-stagger-delay) * 4); }
-    @use(selector):nth-child(6) { animation-delay: calc(var(--motion-stagger-delay) * 5); }
-    @use(selector):nth-child(7) { animation-delay: calc(var(--motion-stagger-delay) * 6); }
-    @use(selector):nth-child(8) { animation-delay: calc(var(--motion-stagger-delay) * 7); }
+  @arr _xy-@use(n)-stagger[count(@use(n), 1)]
+    
+  @use(selector):nth-child(@arr._xy-@use(n)-stagger[]) {
+    $i: @arr._xy-@use(n)-stagger[];
+    animation-delay: calc(var(--motion-stagger-delay) * $i!);
+  }
 `
 }
