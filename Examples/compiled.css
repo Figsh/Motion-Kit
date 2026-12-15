@@ -1,0 +1,116 @@
+/* Import everything from Motion Kit */
+/* ==============================================
+MOTION KIT
+Version: 0.1.0
+Developer: Ebele
+GitHub | ebele-4a-reason
+============================================== */
+/* ==============================================
+MOTION ROOT
+============================================== */
+
+:root {
+--motion-duration: 300ms;
+--motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+--motion-distance: 1rem;
+--motion-stagger-delay: 80ms;
+}
+/* ==============================================
+FADE IN
+============================================== */
+/* Animation Definition */
+
+/* Register Animation */
+
+@keyframes motion-kit-fade-in {
+from {
+opacity: 0;
+}
+to {
+opacity: 1;
+}
+}
+
+/* Reusable Helper */
+
+/* ==============================================
+SLIDE UP
+============================================== */
+/* Animation Definition */
+
+/* Register Animation */
+
+@keyframes motion-kit-slide-up {
+from {
+opacity: 0;
+transform: translateY(var(--motion-distance));
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+/* Reusable Helper */
+
+/* ==============================================
+HOVER LIFT
+============================================== */
+/* Reusable Helper */
+
+/* ==============================================
+STAGGER
+============================================== */
+/* Reusable Helper */
+
+;
+/* Apply the helpers */
+--motion-duration: 300ms;
+--motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+--motion-distance: 1rem;
+--motion-stagger-delay: 80ms;;
+
+.box {
+animation: motion-kit-fade-in
+var(--mk-duration, var(--motion-duration))
+var(--motion-ease)
+both;
+}
+;
+
+.card {
+animation: motion-kit-slide-up
+var(--mk-duration, var(--motion-duration))
+var(--motion-ease)
+both;
+}
+;
+
+.card {
+transition: transform
+var(--mk-duration, var(--motion-duration))
+var(--motion-ease);
+}
+.card:hover {
+transform: translateY(calc(var(--motion-distance) * -0.5));
+};
+
+.card:nth-child(1) {
+  animation-delay: calc(var(--motion-stagger-delay) * 1);
+}
+;
+
+.card:nth-child(2) {
+  animation-delay: calc(var(--motion-stagger-delay) * 2);
+}
+;
+
+.card:nth-child(3) {
+  animation-delay: calc(var(--motion-stagger-delay) * 3);
+}
+;
+
+.card:nth-child(4) {
+  animation-delay: calc(var(--motion-stagger-delay) * 4);
+}
+;
