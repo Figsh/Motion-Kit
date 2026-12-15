@@ -1,0 +1,8 @@
+say "Enabling Motion Kit v0.1.0 by Ebele"
+say "Import example: @import((xy-motion-root, xy-fade-in) from motion-kit)"
+
+add snippet xy-motion-root "Motion Kit - Root" as "@xy-motion-root()"
+add snippet xy-fade-in "Motion Kit - Fade In" as "@xy-fade-in(.${1:selector})"
+add snippet xy-slide-up "Motion Kit - Slide Up" as "@xy-slide-up(.${1:selector})"
+add snippet xy-hover-lift "Motion Kit - Hover Lift" as "@xy-hover-lift(.${1:selector})"
+add snippet xy-stagger "Motion Kit - Stagger" as "@xy-stagger(.${1:selector}, ${2:8})"
