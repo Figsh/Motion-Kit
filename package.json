@@ -1,4 +1,3 @@
-
 {
   "name": "motion-kit",
   "version": "0.1.0",
@@ -11,10 +10,10 @@
   "blocked_methods": [],
   "repository": {
     "type": "git",
-    "url": "https://github.com/ebele-4a-reason/motion-kit"
+    "url": "https://github.com/ebele-4a-reason/Motion-Kit"
   },
   "bugs": {
-    "url": "https://github.com/ebele-4a-reason/motion-kit/issues"
+    "url": "https://github.com/ebele-4a-reason/Motion-Kit/issues"
   },
   "author": {
     "name": "Ebele"
@@ -35,6 +34,10 @@
       "./motion-kit.fscss"
     ],
     "remote": "./motion-kit.fscss"
+  },
+  "xfcmd": {
+    "enable": "./xfcmds/enable.xfcmd",
+    "disable": "./xfcmds/disable.xfcmd"
   },
   "keywords": [
     "fscss",
