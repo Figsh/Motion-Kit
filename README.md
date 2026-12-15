@@ -1,175 +1,240 @@
-<div align="center">  <img src="Assets/file_00000000f2208210873a978f0c522064.png" alt="Motion Kit Logo" width="180">Motion Kit
+<p align="center">
+  <img src="assets/file_00000000f2208210873a978f0c522064.png" alt="Motion Kit logo" width="160">
+</p>
 
-Reusable animations for FSCSS
+# Motion Kit
 
-"Version" (https://img.shields.io/badge/version-0.1.0-38BDF8?style=flat-square)
-"FSCSS" (https://img.shields.io/badge/built%20for-FSCSS-142B49?style=flat-square)
+Motion Kit is a reusable animation library for [FSCSS](https://fscss.onrender.com). It gives you ready-made helpers for entrance animations and hover effects, all customizable through CSS variables, so you never have to rewrite the same keyframes in a new project.
 
-Motion Kit is an animation library built for FSCSS. It provides reusable helpers for adding animations and hover effects to elements without having to write the same CSS repeatedly.
+Version 0.1.0
 
-"Features" (#features) · "Installation" (#installation-and-usage) · "Examples" (#examples) · "Helper Reference" (#helper-reference)
+## Contents
 
-</div>---
+- [Features](#features)
+- [Requirements](#requirements)
+- [Getting Started](#getting-started)
+- [Example](#example)
+- [Helper Reference](#helper-reference)
+  - [xy-motion-root](#xy-motion-root)
+  - [xy-fade-in](#xy-fade-in)
+  - [xy-slide-up](#xy-slide-up)
+  - [xy-hover-lift](#xy-hover-lift)
+  - [xy-stagger](#xy-stagger)
+- [Customization](#customization)
+- [Troubleshooting](#troubleshooting)
+- [Author](#author)
 
-Quick Links
+## Features
 
-Use these links to jump directly to a section.
+- Five reusable helpers: shared settings, fade in, slide up, hover lift and stagger.
+- Duration, easing, distance and stagger delay are controlled with CSS custom properties.
+- Import everything at once, or only the helpers you need.
+- Compiles to plain CSS, with no JavaScript at runtime.
+- Every helper name starts with `xy-`, so it won't clash with helpers from other FSCSS libraries.
 
-- "Features" (#features)
-- "Requirements" (#requirements)
-- "Installation and Usage" (#installation-and-usage)
-- "Examples" (#examples)
-- "Helper Reference" (#helper-reference)
-  - "Motion Root" (#motion-root)
-  - "Fade In" (#fade-in)
-  - "Slide Up" (#slide-up)
-  - "Hover Lift" (#hover-lift)
-  - "Stagger" (#stagger)
-- "CSS Customization" (#css-customization)
+| Helper | What it does |
+| --- | --- |
+| `xy-motion-root` | Defines the shared motion settings. |
+| `xy-fade-in(selector)` | Fades the selected elements in. |
+| `xy-slide-up(selector)` | Fades the selected elements in while sliding them up. |
+| `xy-hover-lift(selector)` | Lifts the selected elements slightly on hover. |
+| `xy-stagger(selector, n:8)` | Delays each child's animation a little more than the one before it. |
 
----
+## Requirements
 
-Features
+- FSCSS. Motion Kit has been tested with version 1.2.6.
+- The `fscss` command-line tool to compile your files. You can install it with `npm install -g fscss`.
 
-Motion Kit currently provides five helpers:
+## Getting Started
 
-Helper| Description
-"xy-motion-root()"| Defines shared motion variables.
-"xy-fade-in(selector)"| Adds a fade-in animation to selected elements.
-"xy-slide-up(selector)"| Makes selected elements slide upward into view.
-"xy-hover-lift(selector)"| Adds a lifting effect when an element is hovered over.
-"xy-stagger(selector, n:8)"| Adds sequential animation delays to selected child elements.
+### 1. Add the library
 
-Requirements
+Download `motion-kit.fscss` from this repository and put it in the same folder as your own FSCSS file.
 
-- FSCSS v1.2.4 or later.
-- An environment where FSCSS can be compiled into CSS.
+### 2. Import it
 
-Installation and Usage
+```fscss
+@import((*) from "./motion-kit.fscss")
+```
 
-1. Import Motion Kit
+Keep the quotes and the `./` path. This line also registers the shared variables and keyframes, so you don't need to set them up yourself.
 
-Import the library into your FSCSS file using the registry:
+### 3. Apply the helpers
 
-@import((*) from motion-kit);
+```fscss
+@xy-fade-in(.box)
+@xy-slide-up(.card)
+@xy-hover-lift(.card)
+@xy-stagger(.items > .card, 4)
+```
 
-2. Apply the helpers
+Don't put a semicolon after a helper call. See [Troubleshooting](#troubleshooting) for why.
 
-Call the helpers on the elements you want to animate.
+### 4. Write your HTML
 
-@xy-fade-in(.box);
-@xy-slide-up(.card);
-@xy-hover-lift(.card);
-@xy-stagger(.items > .card, 4);
+Use the same class names you passed to the helpers:
 
-3. Add your HTML
-
-Your HTML elements should use the selectors passed to the helpers.
-
+```html
 <div class="box">Fade In Box</div>
 
 <div class="items">
-  <div class="card">Card 1</div>
-  <div class="card">Card 2</div>
-  <div class="card">Card 3</div>
-  <div class="card">Card 4</div>
+    <div class="card">Card 1</div>
+    <div class="card">Card 2</div>
+    <div class="card">Card 3</div>
+    <div class="card">Card 4</div>
 </div>
+```
 
-4. Compile your file
+### 5. Compile and link
 
-Use the FSCSS compiler:
-
+```
 fscss demo.fscss demo.css
+```
 
-Examples
+```html
+<link rel="stylesheet" href="demo.css">
+```
 
-The following screenshot shows Motion Kit running in a browser.
+### Importing only what you need
 
-<div align="center">
-  <img src="Screenshot_20261215-233620.jpg" alt="Motion Kit Demo Screenshot" width="90%">
-  <p><em>Motion Kit demonstration</em></p>
-</div>Example FSCSS
+If you only want some of the helpers, import them by name. In that case you also have to register the shared variables and the keyframes yourself:
 
-@import((*) from motion-kit);
-
-@xy-fade-in(.box);
-
-@xy-slide-up(.card);
-
-@xy-hover-lift(.card);
-
-@xy-stagger(.items > .card, 4);
-
-The stagger helper adds delays to the four card elements. The cards also use the slide-up helper to provide the animation.
-
-Helper Reference
-
-Motion Root
-
-@xy-motion-root();
-
-Defines the shared variables used by Motion Kit:
+```fscss
+@import((
+    xy-motion-root,
+    xy-fade-in-keyframes,
+    xy-fade-in,
+    xy-slide-up-keyframes,
+    xy-slide-up
+) from "./motion-kit.fscss")
 
 :root {
-  --motion-duration: 300ms;
-  --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --motion-distance: 1rem;
-  --motion-stagger-delay: 80ms;
+    @xy-motion-root()
 }
 
-Fade In
+@xy-fade-in-keyframes()
+@xy-slide-up-keyframes()
 
-@xy-fade-in(.element);
+@xy-fade-in(.box)
+@xy-slide-up(.card)
+```
 
-Applies a fade-in animation to the selected element.
+Each animation helper has a matching `-keyframes` helper (`xy-fade-in` and `xy-fade-in-keyframes`, `xy-slide-up` and `xy-slide-up-keyframes`). Import and call both. `xy-hover-lift` and `xy-stagger` don't need keyframes.
 
-Slide Up
+## Example
 
-@xy-slide-up(.element);
+The screenshot below shows Motion Kit running in a browser.
 
-Applies an animation that moves the selected element upward while it appears.
+![Motion Kit demo](assets/Screenshot_20261215-233620.jpg)
 
-Hover Lift
+The FSCSS behind it:
 
-@xy-hover-lift(.element);
+```fscss
+@import((*) from "./motion-kit.fscss")
 
-Adds a hover effect that slightly lifts the selected element.
+@xy-fade-in(.box)
+@xy-slide-up(.card)
+@xy-hover-lift(.card)
+@xy-stagger(.items > .card, 4)
+```
 
-Stagger
+The cards slide up one after another, and each one lifts when you hover over it.
 
-@xy-stagger(.items > .card, 4);
+## Helper Reference
 
-Adds sequential animation delays to the selected child elements.
+### xy-motion-root
 
-The second argument controls how many child positions are generated. If omitted, the default is "8".
-
-Stagger controls animation delays; combine it with an animation helper such as "xy-slide-up()" or "xy-fade-in()" to animate the elements.
-
-CSS Customization
-
-Motion Kit uses CSS custom properties for shared animation settings.
-
-You can change these values in your own CSS:
-
+```fscss
 :root {
-  --motion-duration: 500ms;
-  --motion-ease: ease-in-out;
-  --motion-distance: 2rem;
-  --motion-stagger-delay: 120ms;
+    @xy-motion-root()
 }
+```
 
-You can also override the animation duration for an individual element using "--mk-duration":
+Defines the shared settings that every other helper reads:
 
+```css
+:root {
+    --motion-duration: 300ms;
+    --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --motion-distance: 1rem;
+    --motion-stagger-delay: 80ms;
+}
+```
+
+A wildcard import already does this for you. You only call it yourself when you import helpers by name, and it has to go inside `:root`.
+
+### xy-fade-in
+
+```fscss
+@xy-fade-in(.element)
+```
+
+Fades the selected elements from transparent to fully visible. The speed comes from `--motion-duration` and the easing from `--motion-ease`.
+
+### xy-slide-up
+
+```fscss
+@xy-slide-up(.element)
+```
+
+Fades the selected elements in while moving them up from below. They start `--motion-distance` lower than their final position.
+
+### xy-hover-lift
+
+```fscss
+@xy-hover-lift(.element)
+```
+
+Raises the element by half of `--motion-distance` when the pointer is over it, and lowers it again smoothly when the pointer leaves. It works on the same element as `xy-slide-up`.
+
+### xy-stagger
+
+```fscss
+@xy-stagger(.items > .card, 4)
+```
+
+Gives each child a longer animation delay than the one before it. The second argument is how many child positions to generate, and it defaults to `8` if you leave it out.
+
+- The first child waits one `--motion-stagger-delay`, the second waits two, and so on.
+- Stagger only sets delays, so use it together with an animation helper such as `xy-slide-up` or `xy-fade-in`.
+- Delays follow each element's position among its siblings. Put the elements you want to stagger inside their own container.
+
+## Customization
+
+Change the shared settings in your own stylesheet:
+
+```css
+:root {
+    --motion-duration: 500ms;
+    --motion-ease: ease-in-out;
+    --motion-distance: 2rem;
+    --motion-stagger-delay: 120ms;
+}
+```
+
+Load your stylesheet after the compiled Motion Kit CSS, so your values take priority.
+
+To change the duration of a single element, set `--mk-duration` on it:
+
+```css
 .element {
-  --mk-duration: 600ms;
+    --mk-duration: 600ms;
 }
+```
 
----
+## Troubleshooting
 
-<div align="center">MOTION KIT
+**The compiled CSS contains an `@import` comment saying the import failed.**
+A name without quotes, such as `from motion-kit`, makes FSCSS look for a library on the internet. For a file in your project, use a quoted path: `from "./motion-kit.fscss"`.
 
-Built by "Ebele" (https://github.com/ebele-4a-reason)
+**Some animations don't run, and the compiled CSS has lines containing only a semicolon.**
+Helper calls must not end with `;`. The semicolon is copied into the output, and browsers then ignore the next CSS rule.
 
-"GitHub Repository" (https://github.com/ebele-4a-reason/motion-kit)
+**The compiler says a helper is "undefined for import".**
+Check that the name matches the library exactly, including the `xy-` prefix, in both the import list and the call.
 
-</div>
+## Author
+
+Developed by [Ebele](https://github.com/ebele-4a-reason).
+
+[View Motion Kit on GitHub](https://github.com/ebele-4a-reason/motion-kit)
