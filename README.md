@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/file_00000000f2208210873a978f0c522064.png" alt="Motion Kit logo" width="160">
+  <img src="Assets/file_00000000f2208210873a978f0c522064.png" alt="Motion Kit logo" width="160">
 </p>
 
 # Motion Kit
@@ -125,7 +125,7 @@ Each animation helper has a matching `-keyframes` helper (`xy-fade-in` and `xy-f
 
 The screenshot below shows Motion Kit running in a browser.
 
-![Motion Kit demo](assets/Screenshot_20261215-233620.jpg)
+![Motion Kit demo](Assets/Screenshot_20261215-233620.jpg)
 
 The FSCSS behind it:
 
