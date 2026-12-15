@@ -28,7 +28,7 @@
         "xy-fade-in(selector)",
         "xy-slide-up(selector)",
         "xy-hover-lift(selector)",
-        "xy-stagger(selector)"
+        "xy-stagger(selector, n:8)"
       ]
     },
     "modules": [
