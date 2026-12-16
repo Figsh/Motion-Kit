@@ -243,15 +243,27 @@ To change the duration of a single element, set `--mk-duration` on it:
 
 ## Troubleshooting
 
-**The compiled CSS contains an `@import` comment saying the import failed.**
-A name without quotes, such as `from motion-kit`, makes FSCSS look for a library on the internet. For a file in your project, use a quoted path: `from "./motion-kit.fscss"`.
+### Some animations don't run, and the compiled CSS has lines containing only a semicolon
 
-**Some animations don't run, and the compiled CSS has lines containing only a semicolon.**
-Helper calls must not end with `;`. The semicolon is copied into the output, and browsers then ignore the next CSS rule.
+**Cause:** Helper calls must not end with `;`. The semicolon is copied into the output, and browsers then ignore the next CSS rule.
 
-**The compiler says a helper is "undefined for import".**
-Check that the name matches the library exactly, including the `xy-` prefix, in both the import list and the call.
+**Fix:** Remove the trailing semicolon from the helper call.
 
+### The compiler says a helper is "undefined for import"
+
+**Cause:** The helper name doesn't match the library exactly.
+
+**Fix:** Check that the name, including the `xy-` prefix, is identical in both the import list and the call:
+
+```fscss
+@import((xy-fade-in, xy-hover-lift) from motion-kit)
+```
+
+## Author
+
+Developed by [Ebele](#).
+
+[View Motion Kit on GitHub](#)
 ## Author
 
 Developed by [Ebele](https://github.com/ebele-4a-reason).
