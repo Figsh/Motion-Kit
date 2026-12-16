@@ -261,11 +261,6 @@ To change the duration of a single element, set `--mk-duration` on it:
 
 ## Author
 
-Developed by [Ebele](#).
-
-[View Motion Kit on GitHub](#)
-## Author
-
 Developed by [Ebele](https://github.com/ebele-4a-reason).
 
 [View Motion Kit on GitHub](https://github.com/ebele-4a-reason/motion-kit)
