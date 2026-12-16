@@ -47,17 +47,36 @@ Version 0.1.0
 
 ## Getting Started
 
-### 1. Add the library
 
-Download `motion-kit.fscss` from this repository and put it in the same folder as your own FSCSS file.
+# Motion Kit
 
-### 2. Import it
+Motion Kit is an FSCSS library of ready-made motion helpers. Import it into your project to start using them right away.
 
-```fscss
-@import((*) from "./motion-kit.fscss")
-```
+## Installation
 
-Keep the quotes and the `./` path. This line also registers the shared variables and keyframes, so you don't need to set them up yourself.
+Import the library directly into your FSCSS project:
+
+​```fscss
+@import((*) from motion-kit)
+​```
+
+## Usage
+
+### Import everything
+
+Use the wildcard to make all Motion Kit helpers available:
+
+​```fscss
+@import((*) from motion-kit)
+​```
+
+### Selective import
+
+Import only the helpers you need to keep your project lean:
+
+​```fscss
+@import((motion-root, fade-in, hover-lift) from motion-kit)
+​```
 
 ### 3. Apply the helpers
 
