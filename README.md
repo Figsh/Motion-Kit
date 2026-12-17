@@ -125,7 +125,7 @@ If you only want some of the helpers, import them by name. In that case you also
     xy-fade-in,
     xy-slide-up-keyframes,
     xy-slide-up
-) from "./motion-kit.fscss")
+) from motion-kit)
 
 :root {
     @xy-motion-root()
@@ -149,7 +149,7 @@ The screenshot below shows Motion Kit running in a browser.
 The FSCSS behind it:
 
 ```fscss
-@import((*) from "./motion-kit.fscss")
+@import((*) from motion-kit)
 
 @xy-fade-in(.box)
 @xy-slide-up(.card)
